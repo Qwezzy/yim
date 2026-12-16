@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const root = process.cwd();
 const dist = path.resolve(root, process.env.OUT_DIR || "dist");
@@ -54,7 +55,16 @@ function minifyCss(css) {
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
-for (const file of [...PAGES, ...JS_FILES, ...CONFIG_FILES]) {
+const cssSrc = fs.readFileSync(path.join(root, "css/styles.css"), "utf8");
+const cssMin = minifyCss(cssSrc);
+fs.mkdirSync(path.join(dist, "css"), { recursive: true });
+fs.writeFileSync(path.join(dist, "css/styles.css"), cssMin, "utf8");
+
+const assetHashes = new Map();
+const shortHash = (buf) => crypto.createHash("sha256").update(buf).digest("hex").slice(0, 8);
+assetHashes.set("css/styles.css", shortHash(cssMin));
+
+for (const file of [...JS_FILES, ...CONFIG_FILES]) {
   const src = path.join(root, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing build input: ${file}`);
@@ -62,11 +72,22 @@ for (const file of [...PAGES, ...JS_FILES, ...CONFIG_FILES]) {
   const dest = path.join(dist, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
+  if (JS_FILES.includes(file)) {
+    assetHashes.set(file, shortHash(fs.readFileSync(src)));
+  }
 }
 
-const cssSrc = fs.readFileSync(path.join(root, "css/styles.css"), "utf8");
-fs.mkdirSync(path.join(dist, "css"), { recursive: true });
-fs.writeFileSync(path.join(dist, "css/styles.css"), minifyCss(cssSrc), "utf8");
+for (const page of PAGES) {
+  const src = path.join(root, page);
+  if (!fs.existsSync(src)) {
+    throw new Error(`Missing build input: ${page}`);
+  }
+  let html = fs.readFileSync(src, "utf8");
+  for (const [assetPath, hash] of assetHashes.entries()) {
+    html = html.replaceAll(`"${assetPath}"`, `"${assetPath}?v=${hash}"`);
+  }
+  fs.writeFileSync(path.join(dist, page), html, "utf8");
+}
 
 copyRecursive(path.join(root, "assets"), path.join(dist, "assets"));
 copyRecursive(path.join(root, "php"), path.join(dist, "php"));
