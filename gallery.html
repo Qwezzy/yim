@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery — YIM</title>
-  <link rel="icon" href="assets/logo.svg">
+  <meta name="description" content="Photographs and videos from Yakha Ikusasa Manje programmes across Gauteng, Mpumalanga and KwaZulu-Natal.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/1.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -12,39 +16,105 @@
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <p class="kicker"><i></i> Gallery</p>
+        <p class="kicker"><i></i> Gallery &amp; video</p>
         <h1>The work, as it looks on the ground.</h1>
-        <p>Photographs from yim.org.za — outreach tents, after-school teams, gardens, parcels, sport and heritage days across Gauteng, Mpumalanga and KwaZulu-Natal.</p>
+        <p>Outreach tents, after-school teams, mentors, gardens, parcels, youth sport and heritage days across Gauteng, Mpumalanga and KwaZulu-Natal.</p>
       </div>
     </section>
+
     <section>
-      <div class="wrap gallery-6">
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/yimteam.jpg" alt="YIM team"><p class="caption">Programme team</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/YIMKZNTeam.jpeg" alt="KZN after-school team"><p class="caption">KwaZulu-Natal after-school team</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Outreach_Tent.jpg" alt="Outreach tent"><p class="caption">HTS outreach tent</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/testingServices.jpg" alt="Testing services"><p class="caption">Community testing day</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/yimhealth.jpg" alt="Health team"><p class="caption">Health outreach</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/YIMontheStreets.jpg" alt="Street outreach"><p class="caption">Street and clinic outreach</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/learners.jpg" alt="Learners"><p class="caption">Learners in the after-school programme</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/afterschool.jpg" alt="After school"><p class="caption">After-school session</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/classroom.jpg" alt="Classroom"><p class="caption">Classroom support</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Tutoring_YIM.jpg" alt="Tutoring"><p class="caption">Tutoring</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/kids.jpg" alt="Children"><p class="caption">Children at a YIM site</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/schoolKids.jpg" alt="School children"><p class="caption">School partnership</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/CultureKids.jpg" alt="Heritage celebration"><p class="caption">Heritage and culture day</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/yimsession.jpg" alt="Programme session"><p class="caption">Community session</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/foodparcels.jpg" alt="Food parcels"><p class="caption">Household food parcels</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/socialteam.jpg" alt="Social team"><p class="caption">Social development team</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Gardening/Mpumalanga/gardening.jpg" alt="Mpumalanga garden"><p class="caption">Food garden, Mpumalanga</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Sport/Netball.jpeg" alt="Netball"><p class="caption">Youth netball</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Sport/Soccer1.jpeg" alt="Soccer"><p class="caption">Youth soccer</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/FacebookScrape/heritage.jpg" alt="Heritage day"><p class="caption">Heritage celebration</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/FacebookScrape/Ngudumeni.jpg" alt="Community gathering"><p class="caption">Community gathering</p></figure>
-        <figure class="figure"><img class="photo" src="https://www.yim.org.za/images/Hlobi.jpg" alt="Director"><p class="caption">Hlobi Ngidi</p></figure>
+      <div class="wrap">
+        <div class="chips" id="galleryFilters" role="group" aria-label="Filter gallery by programme">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">All (30)</button>
+          <button type="button" class="chip" data-filter="education" aria-pressed="false">Education</button>
+          <button type="button" class="chip" data-filter="health" aria-pressed="false">Health</button>
+          <button type="button" class="chip" data-filter="social" aria-pressed="false">Social &amp; food</button>
+          <button type="button" class="chip" data-filter="sport" aria-pressed="false">Sport &amp; culture</button>
+        </div>
+
+        <div class="gallery-6" id="galleryGrid">
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Programme team"><img class="photo" src="assets/photos/yimteam.jpg" alt="YIM team" loading="lazy"><figcaption class="caption">Programme team</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View KwaZulu-Natal after-school team"><img class="photo" src="assets/photos/YIMKZNTeam.jpeg" alt="KZN after-school team" loading="lazy"><figcaption class="caption">KwaZulu-Natal after-school team</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Youth mentor"><img class="photo" src="assets/images/FacebookScrape/mentor1.jpg" alt="YIM youth mentor" loading="lazy" style="object-position:center 20%"><figcaption class="caption">Youth mentorship</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Community mentor"><img class="photo" src="assets/images/FacebookScrape/mentor2.jpg" alt="YIM community mentor" loading="lazy" style="object-position:center 20%"><figcaption class="caption">Community mentor</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Learners in the after-school programme"><img class="photo" src="assets/photos/learners.jpg" alt="Learners" loading="lazy"><figcaption class="caption">Learners in the after-school programme</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View After-school session"><img class="photo" src="assets/photos/afterschool.jpg" alt="After school" loading="lazy"><figcaption class="caption">After-school session</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Classroom support"><img class="photo" src="assets/photos/classroom.jpg" alt="Classroom" loading="lazy"><figcaption class="caption">Classroom support</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Tutoring"><img class="photo" src="assets/photos/Tutoring_YIM.jpg" alt="Tutoring" loading="lazy"><figcaption class="caption">Tutoring</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View Children at a YIM site"><img class="photo" src="assets/photos/kids.jpg" alt="Children" loading="lazy"><figcaption class="caption">Children at a YIM site</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="education" tabindex="0" role="button" aria-label="View School partnership"><img class="photo" src="assets/photos/schoolKids.jpg" alt="School children" loading="lazy"><figcaption class="caption">School partnership</figcaption></figure>
+
+          <figure class="figure gallery-item" data-cat="health" tabindex="0" role="button" aria-label="View HTS outreach tent"><img class="photo" src="assets/photos/Outreach_Tent.jpg" alt="Outreach tent" loading="lazy"><figcaption class="caption">HTS outreach tent</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="health" tabindex="0" role="button" aria-label="View Community testing day"><img class="photo" src="assets/photos/testingServices.jpg" alt="Testing services" loading="lazy"><figcaption class="caption">Community testing day</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="health" tabindex="0" role="button" aria-label="View Health outreach"><img class="photo" src="assets/photos/yimhealth.jpg" alt="Health team" loading="lazy"><figcaption class="caption">Health outreach</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="health" tabindex="0" role="button" aria-label="View Street and clinic outreach"><img class="photo" src="assets/photos/YIMontheStreets.jpg" alt="Street outreach" loading="lazy"><figcaption class="caption">Street and clinic outreach</figcaption></figure>
+
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View YIM Board meeting"><img class="photo" src="assets/images/FacebookScrape/borad.jpg" alt="YIM board members" loading="lazy"><figcaption class="caption">Board governance session</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Community session"><img class="photo" src="assets/photos/yimsession.jpg" alt="Programme session" loading="lazy"><figcaption class="caption">Community session</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Social dialogue"><img class="photo" src="assets/images/social/photo_2024-06-11 10.26.50.jpeg" alt="Community social dialogue" loading="lazy"><figcaption class="caption">Social dialogue</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Household food support"><img class="photo" src="assets/images/social/photo_2024-06-11 10.26.48.jpeg" alt="Household food support" loading="lazy"><figcaption class="caption">Household food delivery</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Household food parcels"><img class="photo" src="assets/photos/foodparcels.jpg" alt="Food parcels" loading="lazy"><figcaption class="caption">Household food parcels</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Social development team"><img class="photo" src="assets/photos/socialteam.jpg" alt="Social team" loading="lazy"><figcaption class="caption">Social development team</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Food garden, Mpumalanga"><img class="photo" src="assets/images/Gardening/Mpumalanga/gardening.jpg" alt="Mpumalanga garden" loading="lazy"><figcaption class="caption">Food garden, Mpumalanga</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Kingsway shade-net garden"><img class="photo" src="assets/images/Gardening/Kingsway/WhatsApp Image 2023-08-21 at 9.08.15 PM.jpeg" alt="Kingsway shade-net garden" loading="lazy"><figcaption class="caption">Food garden, Kingsway</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View KZN garden water catchment"><img class="photo" src="assets/images/Gardening/KZN/WhatsApp Image 2023-08-21 at 9.19.00 PM.jpeg" alt="KZN garden water catchment" loading="lazy"><figcaption class="caption">KZN garden site</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Community gathering"><img class="photo" src="assets/photos/Ngudumeni.jpg" alt="Community gathering" loading="lazy"><figcaption class="caption">Community gathering</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="social" tabindex="0" role="button" aria-label="View Hlobi Ngidi"><img class="photo" src="assets/photos/Hlobi.jpg" alt="Director Hlobi Ngidi" loading="lazy" style="object-position:center 20%"><figcaption class="caption">Hlobi Ngidi</figcaption></figure>
+
+          <figure class="figure gallery-item" data-cat="sport" tabindex="0" role="button" aria-label="View Youth netball"><img class="photo" src="assets/photos/Netball.jpeg" alt="Netball" loading="lazy"><figcaption class="caption">Youth netball</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="sport" tabindex="0" role="button" aria-label="View Netball team and coaches"><img class="photo" src="assets/images/Sport/Netballteam.jpeg" alt="Netball team and coaches" loading="lazy"><figcaption class="caption">Netball team &amp; coaches</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="sport" tabindex="0" role="button" aria-label="View Netball medals and trophy"><img class="photo" src="assets/images/Sport/Netball-Medals.jpeg" alt="Netball medals and trophy" loading="lazy"><figcaption class="caption">Tournament medals &amp; trophy</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="sport" tabindex="0" role="button" aria-label="View Girls soccer team"><img class="photo" src="assets/images/Sport/GirlSoccer.jpeg" alt="YIM girls soccer team" loading="lazy"><figcaption class="caption">Girls soccer team</figcaption></figure>
+          <figure class="figure gallery-item" data-cat="sport" tabindex="0" role="button" aria-label="View Heritage and culture day"><img class="photo" src="assets/photos/CultureKids.jpg" alt="Heritage celebration" loading="lazy"><figcaption class="caption">Heritage and culture day</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-paper" id="videos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Field &amp; sport videos</h2>
+          <p>Clips from YIM youth soccer and netball days.</p>
+        </div>
+        <div class="video-grid-3">
+          <figure class="figure video-card">
+            <video class="media-video" controls preload="metadata" poster="assets/images/Sport/GirlSoccer.jpeg">
+              <source src="assets/video/yimsoccer.mp4" type="video/mp4">
+            </video>
+            <figcaption class="caption">Youth soccer match</figcaption>
+          </figure>
+          <figure class="figure video-card">
+            <video class="media-video" controls preload="metadata" poster="assets/images/Sport/Netballteam.jpeg">
+              <source src="assets/images/Sport/netballgame.mp4" type="video/mp4">
+            </video>
+            <figcaption class="caption">Netball tournament game</figcaption>
+          </figure>
+          <figure class="figure video-card">
+            <video class="media-video" controls preload="metadata" poster="assets/images/Sport/Netball-Medals.jpeg">
+              <source src="assets/images/Sport/netballmatch.mp4" type="video/mp4">
+            </video>
+            <figcaption class="caption">Community netball match</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous photo">← Prev</button>
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next photo">Next →</button>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close photo viewer">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <script src="js/logos.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>

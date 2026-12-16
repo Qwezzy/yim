@@ -1,2 +1,101 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Donate — YIM</title><link rel="stylesheet" href="css/styles.css"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet"></head><body><main><section class="page-hero"><div class="wrap"><p class="kicker"><i></i> Donate</p><h1>Give to the work.</h1><p id="statusBanner" class="notice" hidden></p></div></section><section><div class="wrap split"><form class="donate-box" id="donateForm"><h2>Card or instant EFT</h2><div class="amounts" id="amounts"></div><div class="field"><label for="customAmount">Custom amount (ZAR)</label><input id="customAmount" type="number" min="10" step="1"></div><div class="field"><label for="freq">Frequency</label><select id="freq"><option value="once">Once-off</option><option value="monthly">Monthly</option></select></div><div class="field"><label for="cause">Direct this gift</label><select id="cause"><option>Where most needed</option><option>Health</option><option>Social development</option><option>Education / after school</option></select></div><div class="field"><label for="donorName">Name</label><input id="donorName" required></div><div class="field"><label for="donorEmail">Email</label><input id="donorEmail" type="email" required></div><p>Total <b id="totalLabel">R350.00</b></p><button class="btn btn-primary" type="submit">Continue to PayFast</button><p class="notice" id="modeNote"></p></form><div><h2>EFT</h2><div class="bank" id="bankBox"></div></div></div></section></main><script src="js/config.js"></script><script src="js/logos.js"></script><script src="js/main.js"></script><script src="js/donate.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate — YIM</title>
+  <meta name="description" content="Support Yakha Ikusasa Manje via PayFast (card, instant EFT, monthly recurring) or direct bank EFT. Registered NPO 044-732 and PBO 9565369197.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/1.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker"><i></i> Donate · NPO 044-732 · PBO 9565369197</p>
+        <h1>Give to the work.</h1>
+        <p>Support after-school learning, HIV testing and linkage, psychosocial care and food gardens across Gauteng, Mpumalanga and KwaZulu-Natal.</p>
+        <p id="statusBanner" class="notice" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <form class="donate-box" id="donateForm" novalidate>
+          <h2>Card or instant EFT</h2>
+          <p class="muted" style="margin-top:0">Choose an amount in South African Rand (ZAR). Minimum R10.</p>
+          <div class="amounts" id="amounts" role="group" aria-label="Preset donation amounts"></div>
+
+          <div class="field">
+            <label for="customAmount">Custom amount (ZAR)</label>
+            <input id="customAmount" type="number" min="10" step="1" inputmode="numeric" placeholder="e.g. 500">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="freq">Frequency</label>
+              <select id="freq">
+                <option value="once">Once-off</option>
+                <option value="monthly">Monthly recurring</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cause">Direct this gift</label>
+              <select id="cause">
+                <option>Where most needed</option>
+                <option>Health</option>
+                <option>Social development</option>
+                <option>Education / after school</option>
+                <option>Food security</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="donorName">Full name</label>
+              <input id="donorName" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="donorEmail">Email address</label>
+              <input id="donorEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="donate-summary">
+            <div>
+              <span class="mini" style="display:block;margin-bottom:.15rem">Donation summary</span>
+              <span id="scheduleLabel" class="muted" style="font-size:.88rem">Once-off payment via PayFast</span>
+            </div>
+            <strong id="totalLabel">R350.00</strong>
+          </div>
+
+          <p id="formError" class="notice notice-error" role="alert" hidden></p>
+
+          <button class="btn btn-primary" type="submit" style="width:100%">Continue to PayFast</button>
+          <p class="notice" id="modeNote"></p>
+        </form>
+
+        <div>
+          <h2>Direct EFT</h2>
+          <p class="muted">Prefer a bank transfer? Use the details below and email proof of payment to <a href="mailto:info@yim.org.za">info@yim.org.za</a> for a Section 18A / PBO receipt.</p>
+          <div class="bank" id="bankBox"></div>
+          <div class="card" style="margin-top:1rem; min-height:auto;">
+            <p class="mini">Tax &amp; registration</p>
+            <h3>Registered NPO &amp; PBO</h3>
+            <p class="muted">Yakha Ikusasa Manje Health Development Centre is registered as NPO 044-732 and PBO 9565369197. Every gift stays accountable to our board and annual audited reporting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/donate.js"></script>
+</body>
+</html>

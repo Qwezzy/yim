@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — YIM</title>
-  <link rel="icon" href="assets/logo.svg">
+  <meta name="description" content="Contact Yakha Ikusasa Manje offices in Benoni (Gauteng), Amsterdam (Mpumalanga) and Rocksdrift / Nqutu (KwaZulu-Natal).">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/1.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -17,32 +21,35 @@
         <p>Head office hours are Monday to Saturday, 09:00–17:00. For school or clinic partnerships start with the Benoni office.</p>
       </div>
     </section>
+
     <section>
       <div class="wrap office-grid">
-        <div class="card">
+        <article class="card">
           <p class="mini">Gauteng · Head office</p>
           <h3>Benoni</h3>
           <p>850 Bheka Street<br>Kingsway, Benoni, 1501<br>PO Box 131035, Northmead, 1501</p>
-          <p>Tel: +27 11 423 3370<br>Fax: +27 86 433 3300<br>Cell: 083 654 9014<br>Email: <a href="mailto:info@yim.org.za">info@yim.org.za</a></p>
-          <p>Alternative: Sithombe Flatela, 083 286 8110</p>
-        </div>
-        <div class="card">
+          <p>Tel: <a href="tel:+27114233370">+27 11 423 3370</a><br>Fax: +27 86 433 3300<br>Cell: <a href="tel:+27836549014">083 654 9014</a><br>Email: <a href="mailto:info@yim.org.za">info@yim.org.za</a></p>
+          <p class="muted">Alternative: Sithombe Flatela, <a href="tel:+27832868110">083 286 8110</a></p>
+        </article>
+        <article class="card">
           <p class="mini">Mpumalanga</p>
           <h3>Amsterdam</h3>
           <p>136 Aubrey Street<br>Kwa-Thandeka Location<br>Amsterdam, 2375</p>
-          <p>Rural after-school, SEF livelihoods and food gardens for Mkhondo and surrounding communities.</p>
-        </div>
-        <div class="card">
+          <p class="muted">Rural after-school, SEF livelihoods and food gardens for Mkhondo and surrounding communities.</p>
+        </article>
+        <article class="card">
           <p class="mini">KwaZulu-Natal</p>
           <h3>Rocksdrift / Nqutu</h3>
           <p>Amoibe Community School<br>PO Box Rocksdrift<br>Rocksdrift, 3016<br>Nqutu</p>
-          <p>After-school teams, ECD support and the KZN food-garden borehole.</p>
-        </div>
+          <p class="muted">After-school teams, ECD support and the KZN food-garden borehole.</p>
+        </article>
       </div>
     </section>
-    <section>
+
+    <section class="section-paper">
       <div class="wrap split">
         <div class="card">
+          <p class="mini">Official records</p>
           <h3>Organisation details</h3>
           <ul class="list">
             <li>Yakha Ikusasa Manje Health Development Centre</li>
@@ -50,17 +57,69 @@
             <li>PBO 9565369197</li>
             <li>Website: www.yim.org.za</li>
           </ul>
+          <p style="margin-top:1.25rem"><a class="btn btn-yellow" href="donate.html">Support YIM’s work</a></p>
         </div>
-        <form class="donate-box" action="mailto:info@yim.org.za" method="get">
-          <h3>Send a note</h3>
-          <input type="hidden" name="subject" value="YIM website enquiry">
-          <div class="field"><label for="body">Message</label><textarea id="body" name="body" rows="6" required placeholder="Your name, phone and how we can help."></textarea></div>
-          <button class="btn btn-primary" type="submit">Open email</button>
+
+        <form class="donate-box" id="contactForm" action="php/form-process.php" method="post" novalidate>
+          <h2>Send a message</h2>
+          <p class="muted" style="margin-top:0">We respond to programme, volunteering, donation and partnership enquiries.</p>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="contactWebsite">Website</label>
+            <input id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" name="name" autocomplete="name" required placeholder="Full name">
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email address</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="contactPhone">Phone (optional)</label>
+              <input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder="+27 ...">
+            </div>
+            <div class="field">
+              <label for="contactTopic">Enquiry topic</label>
+              <select id="contactTopic" name="topic">
+                <option value="General enquiry">General enquiry</option>
+                <option value="School or clinic partnership">School or clinic partnership</option>
+                <option value="Volunteering">Volunteering</option>
+                <option value="Donations & Section 18A">Donations &amp; Section 18A</option>
+                <option value="Events">Events &amp; venues</option>
+                <option value="Mpumalanga / KZN office">Mpumalanga / KZN office</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="5" required placeholder="How can we help or connect?"></textarea>
+          </div>
+
+          <p id="contactStatus" class="notice" role="status" aria-live="polite" hidden></p>
+
+          <div id="contactFallback" class="notice notice-warn" hidden>
+            <div style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;">
+              <a id="mailtoFallback" class="btn btn-primary btn-sm" href="mailto:info@yim.org.za">Open in email app</a>
+              <button id="copyEmailBtn" class="btn btn-ghost btn-sm" type="button">Copy info@yim.org.za</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="contactSubmit" type="submit" style="width:100%; margin-top:.6rem">Send message</button>
         </form>
       </div>
     </section>
   </main>
+  <script src="js/config.js"></script>
   <script src="js/logos.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

@@ -1,12 +1,18 @@
 {
   "name": "yim",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Yakha Ikusasa Manje Health Development Centre static website (2026)",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "check": "npm test"
   },
-  "keywords": [],
-  "author": "",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": ["yim", "ngo", "south-africa", "static-site"],
+  "author": "Yakha Ikusasa Manje",
   "license": "ISC"
 }
