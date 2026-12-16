@@ -12,10 +12,11 @@ window.YIM = {
   },
   bank: {
     name: "Yakha Ikusasa Manje Health Development Centre",
-    bank: "Update with official bank",
-    account: "0000000000",
-    type: "Current",
-    branch: "000000",
+    bank: "FNB",
+    branchName: "North Mead Square",
+    account: "62927057704",
+    type: "",
+    branch: "250655",
     referenceHint: "DONATE + your surname"
   }
 };

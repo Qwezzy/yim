@@ -140,10 +140,11 @@
   if (bankBox && cfg.bank) {
     const b = cfg.bank;
     const rows = [
-      { label: "Account name", value: b.name, copy: b.name },
+      { label: "Account holder", value: b.name, copy: b.name },
       { label: "Bank", value: b.bank, copy: "" },
-      { label: "Account number", value: `${b.account} (${b.type})`, copy: b.account },
+      ...(b.branchName ? [{ label: "Branch", value: b.branchName, copy: "" }] : []),
       { label: "Branch code", value: b.branch, copy: b.branch },
+      { label: "Account number", value: b.type ? `${b.account} (${b.type})` : b.account, copy: b.account },
       { label: "Reference", value: b.referenceHint, copy: b.referenceHint }
     ];
     bankBox.innerHTML = rows
